@@ -17,19 +17,22 @@ export default function Services() {
       // Desktop: pinned horizontal scroll (RTL → content overflows to the left, so move x positive)
       mm.add("(min-width: 1024px)", () => {
         const track = root.current?.querySelector<HTMLElement>(".sv-track");
+        const bar = root.current?.querySelector<HTMLElement>(".sv-progress");
         if (!track) return;
+        const setBar = bar ? gsap.quickSetter(bar, "scaleX") : null;
         const dist = () => track.scrollWidth - window.innerWidth;
         const tween = gsap.to(track, {
           x: () => dist(),
           ease: "none",
+          force3D: true,
           scrollTrigger: {
             trigger: ".sv-pin",
             start: "top top",
             end: () => `+=${dist()}`,
             pin: true,
-            scrub: 1,
+            scrub: 0.8,
             invalidateOnRefresh: true,
-            onUpdate: (self) => gsap.set(".sv-progress", { scaleX: self.progress }),
+            onUpdate: setBar ? (self) => setBar(self.progress) : undefined,
           },
         });
 
@@ -108,7 +111,7 @@ export default function Services() {
             >
               <div className="absolute inset-0 overflow-hidden">
                 <div className="sv-img absolute -inset-x-[15%] inset-y-0">
-                  <Image src={s.image} alt={s.title} fill sizes="40vw" className="object-cover transition duration-[1.4s] group-hover:scale-110" />
+                  <Image src={s.image} alt={s.title} fill loading="eager" sizes="40vw" className="object-cover transition duration-[1.4s] group-hover:scale-110" />
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10 transition duration-700 group-hover:via-brown-dark/70" />
@@ -121,7 +124,7 @@ export default function Services() {
                 <p className="mb-6 leading-8 text-white/70">{s.short}</p>
                 <ul className="flex flex-wrap gap-2">
                   {s.points.map((p) => (
-                    <li key={p} className="rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs backdrop-blur">
+                    <li key={p} className="rounded-full border border-white/20 bg-ink/65 px-4 py-1.5 text-xs">
                       {p}
                     </li>
                   ))}
@@ -140,7 +143,7 @@ export default function Services() {
                 key={s.slug}
                 className="sv-card-mob relative flex h-[320px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10"
               >
-                <Image src={s.image} alt={s.title} fill sizes="(max-width:640px) 92vw, 46vw" className="object-cover" />
+                <Image src={s.image} alt={s.title} fill loading="eager" sizes="(max-width:640px) 92vw, 46vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/15" />
                 <span className="en absolute left-5 top-4 text-5xl font-bold text-white/15">{s.no}</span>
                 <div className="relative p-6">
@@ -149,7 +152,7 @@ export default function Services() {
                   <p className="mb-4 text-sm leading-7 text-white/75">{s.short}</p>
                   <ul className="flex flex-wrap gap-1.5">
                     {s.points.map((p) => (
-                      <li key={p} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] backdrop-blur-sm">
+                      <li key={p} className="rounded-full border border-white/20 bg-ink/70 px-3 py-1 text-[11px]">
                         {p}
                       </li>
                     ))}

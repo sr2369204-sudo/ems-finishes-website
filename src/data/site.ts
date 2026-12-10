@@ -6,7 +6,7 @@
  * ==========================================================
  */
 
-const img = (name: string) => `/images/${name}.jpg`;
+const img = (name: string) => `/images/${name}.webp`;
 
 /* ---------------- Images bank (local for instant loading) ---------------- */
 export const IMG = {

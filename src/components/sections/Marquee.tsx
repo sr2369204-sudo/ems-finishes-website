@@ -23,22 +23,21 @@ export default function Marquee({
 
       // Velocity reaction on desktop only so mobile scrolling stays locked at 60fps
       if (!window.matchMedia("(pointer: fine)").matches) return;
-      let dir = 1;
+      const setScale = gsap.quickTo(loop, "timeScale", { duration: 0.35, ease: "power2.out" });
+      let resetTimer: number | undefined;
       ScrollTrigger.create({
         trigger: root.current,
         start: "top bottom",
         end: "bottom top",
         onUpdate: (self) => {
-          dir = self.direction;
-          const v = Math.min(Math.abs(self.getVelocity()) / 250, 5);
-          gsap.to(loop, {
-            timeScale: dir * (1 + v),
-            duration: 0.25,
-            overwrite: true,
-            onComplete: () => void gsap.to(loop, { timeScale: dir, duration: 1.2 }),
-          });
+          const dir = self.direction;
+          const v = Math.min(Math.abs(self.getVelocity()) / 300, 4);
+          setScale(dir * (1 + v));
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => setScale(dir), 180);
         },
       });
+      return () => window.clearTimeout(resetTimer);
     },
     { scope: root },
   );

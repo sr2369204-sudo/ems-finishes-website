@@ -22,14 +22,23 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useGSAP(() => {
+    let isSolid = false;
+    let isHidden = false;
     ScrollTrigger.create({
       start: 0,
       end: "max",
       onUpdate: (self) => {
         const y = self.scroll();
-        headerRef.current?.classList.toggle("nav-solid", y > 60);
-        if (y < 180) gsap.to(headerRef.current, { yPercent: 0, duration: 0.35 });
-        else gsap.to(headerRef.current, { yPercent: self.direction === 1 ? -110 : 0, duration: 0.35 });
+        const nextSolid = y > 60;
+        if (nextSolid !== isSolid) {
+          isSolid = nextSolid;
+          headerRef.current?.classList.toggle("nav-solid", isSolid);
+        }
+        const nextHidden = y >= 180 && self.direction === 1;
+        if (nextHidden !== isHidden) {
+          isHidden = nextHidden;
+          gsap.to(headerRef.current, { yPercent: isHidden ? -110 : 0, duration: 0.35, overwrite: "auto" });
+        }
       },
     });
   });

@@ -126,16 +126,17 @@ export default function ProjectsShowcase() {
                   src={p.cover}
                   alt={p.title}
                   fill
+                  loading="eager"
                   sizes="(max-width:768px) 92vw, (max-width:1200px) 50vw, 40vw"
                   className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent transition duration-500 group-hover:via-ink/55" />
 
                 <div className="absolute right-4 top-4 flex flex-wrap gap-2 sm:right-6 sm:top-6">
-                  <span className="rounded-full bg-ink/75 px-3.5 py-1 text-[11px] font-bold text-sand backdrop-blur-md">
+                  <span className="rounded-full bg-ink/85 px-3.5 py-1 text-[11px] font-bold text-sand">
                     {categories.find((c) => c.key === p.category)?.label}
                   </span>
-                  <span className="en rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] text-white backdrop-blur-md">
+                  <span className="en rounded-full border border-white/20 bg-ink/70 px-3 py-1 text-[10px] text-white">
                     {p.year}
                   </span>
                 </div>
@@ -149,7 +150,7 @@ export default function ProjectsShowcase() {
                       <h3 className="text-lg font-extrabold text-white sm:text-xl md:text-2xl">{p.title}</h3>
                       <p className="mt-1.5 line-clamp-1 max-w-lg text-xs text-white/75 sm:line-clamp-2 sm:text-sm">{p.summary}</p>
                     </div>
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-base backdrop-blur transition duration-500 group-hover:-rotate-45 group-hover:border-brown group-hover:bg-brown sm:h-12 sm:w-12 sm:text-lg">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-ink/70 text-base transition duration-500 group-hover:-rotate-45 group-hover:border-brown group-hover:bg-brown sm:h-12 sm:w-12 sm:text-lg">
                       ←
                     </span>
                   </div>

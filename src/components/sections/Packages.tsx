@@ -101,7 +101,7 @@ export default function Packages() {
                       الأكثر طلباً
                     </span>
                   )}
-                  <span className="block">{p.name.replace("باقة ", "").replace("الباقة ", "")}</span>
+                  <span className="block">{p.name.replace("الباقة ", "").replace("باقة ", "")}</span>
                 </button>
               );
             })}

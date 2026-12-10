@@ -103,7 +103,7 @@ export default function Contact() {
 
         <form
           onSubmit={onSubmit}
-          className="ct-reveal grid gap-4 rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-xl sm:grid-cols-2 md:p-10 lg:col-span-7"
+          className="ct-reveal grid gap-4 rounded-[2rem] border border-white/10 bg-white/5 p-8 sm:grid-cols-2 md:p-10 lg:col-span-7"
         >
           <div className="sm:col-span-2">
             <label className="mb-2 block text-xs font-bold text-sand">الاسم بالكامل *</label>

@@ -84,7 +84,7 @@ export default function Hero() {
       {/* Background image */}
       <div className="h-reveal absolute inset-0">
         <div className="h-img-wrap absolute inset-0">
-          <Image src={IMG.livingWarm} alt="تشطيب داخلي فاخر" fill preload sizes="100vw" className="h-img object-cover" />
+          <Image src={IMG.livingWarm} alt="تشطيب داخلي فاخر" fill preload fetchPriority="high" sizes="100vw" className="h-img object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-l from-ink/95 via-ink/75 to-ink/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/55" />
@@ -104,7 +104,7 @@ export default function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Main Copy */}
           <div className="lg:col-span-7">
-            <div className="h-fade mb-5 inline-flex items-center gap-2.5 rounded-full border border-sand/30 bg-white/5 px-4 py-1.5 backdrop-blur-md">
+            <div className="h-fade mb-5 inline-flex items-center gap-2.5 rounded-full border border-sand/30 bg-ink/60 px-4 py-1.5">
               <span className="h-2 w-2 animate-pulse rounded-full bg-sand" />
               <span className="en text-[10px] font-bold text-sand sm:text-xs">EMS · Finishes & Decorations</span>
             </div>
@@ -143,7 +143,7 @@ export default function Hero() {
               {HERO_BADGES.map((b) => (
                 <div
                   key={b.l}
-                  className="h-pill rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-center backdrop-blur-md"
+                  className="h-pill rounded-2xl border border-white/10 bg-ink/55 px-3 py-3 text-center"
                 >
                   <p className="en text-lg font-extrabold tracking-normal text-sand sm:text-xl">{b.v}</p>
                   <p className="mt-0.5 text-[11px] text-white/70 sm:text-xs">{b.l}</p>
@@ -154,10 +154,10 @@ export default function Hero() {
 
           {/* Showcase Card — centered on mobile, end-aligned on desktop */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="h-card h-float w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-xl">
+            <div className="h-card h-float w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/15 bg-ink/75 p-3 shadow-2xl lg:bg-white/10 lg:backdrop-blur-md">
               <div className="relative h-44 overflow-hidden rounded-[1.4rem] sm:h-56">
-                <Image src={IMG.villaNight} alt="فيلا التجمع الخامس" fill preload sizes="(max-width:768px) 92vw, 380px" className="object-cover" />
-                <span className="absolute right-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-[11px] font-bold text-sand backdrop-blur-md">
+                <Image src={IMG.villaNight} alt="فيلا التجمع الخامس" fill preload fetchPriority="high" sizes="(max-width:768px) 92vw, 380px" className="object-cover" />
+                <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[11px] font-bold text-sand">
                   أحدث تنفيذ
                 </span>
               </div>
