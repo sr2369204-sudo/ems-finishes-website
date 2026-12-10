@@ -1,0 +1,507 @@
+/**
+ * ==========================================================
+ *  EMS — بيانات الموقع كلها في مكان واحد
+ *  عدّل أي نص / رقم / صورة / مشروع من هنا والموقع يتحدث تلقائياً
+ *  ⚠️ البيانات الحالية أمثلة توضيحية — استبدلها ببيانات الشركة الحقيقية
+ * ==========================================================
+ */
+
+const img = (name: string) => `/images/${name}.jpg`;
+
+/* ---------------- Images bank (local for instant loading) ---------------- */
+export const IMG = {
+  villaNight: img("villaNight"),
+  villaWood: img("villaWood"),
+  villaPool: img("villaPool"),
+  villaPool2: img("villaPool2"),
+  villaPool3: img("villaPool3"),
+  villaDark: img("villaDark"),
+  houseModern: img("houseModern"),
+  livingWarm: img("livingWarm"),
+  livingOpen: img("livingOpen"),
+  livingBeige: img("livingBeige"),
+  livingYellow: img("livingYellow"),
+  livingStairs: img("livingStairs"),
+  livingGlass: img("livingGlass"),
+  livingGrey: img("livingGrey"),
+  livingBlue: img("livingBlue"),
+  livingBright: img("livingBright"),
+  livingBoho: img("livingBoho"),
+  livingWood: img("livingWood"),
+  livingPink: img("livingPink"),
+  livingPanorama: img("livingPanorama"),
+  diningRed: img("diningRed"),
+  bedroomDark: img("bedroomDark"),
+  bedroomWhite: img("bedroomWhite"),
+  bedroomGreen: img("bedroomGreen"),
+  bedroomLight: img("bedroomLight"),
+  kitchenWhite: img("kitchenWhite"),
+  kitchenIsland: img("kitchenIsland"),
+  kitchenGrey: img("kitchenGrey"),
+  bathroom: img("bathroom"),
+  stairs: img("stairs"),
+  hallway: img("hallway"),
+  officeHall: img("officeHall"),
+  officeLoft: img("officeLoft"),
+  officeLounge: img("officeLounge"),
+  construction: img("construction"),
+  site: img("site"),
+  drawing: img("drawing"),
+  metalwork: img("metalwork"),
+};
+
+/* ---------------- Company ---------------- */
+export const company = {
+  name: "EMS",
+  fullNameAr: "EMS للتشطيبات والديكورات",
+  fullNameEn: "EMS Finishes & Decorations",
+  slogan: "Finishing Today . Living Tomorrow",
+  sloganAr: "نشطّب النهارده .. وتعيش بكرة",
+  description:
+    "شركة متخصصة في التصميم الداخلي والتشطيبات والديكورات للشقق والفلل والمقرات الإدارية والتجارية، نسلّمك مساحتك على المفتاح بجودة عالية والتزام كامل بالمواعيد.",
+  phone: "+20 100 000 0000",
+  phones: ["+20 100 000 0000", "+20 111 000 0000"],
+  whatsapp: "201000000000", // بالصيغة الدولية بدون + — غيّره لرقمك
+  email: "info@ems-finishes.com",
+  address: "القاهرة، جمهورية مصر العربية",
+  hours: "السبت – الخميس: 10 ص – 8 م",
+  socials: {
+    facebook: "#",
+    instagram: "#",
+    tiktok: "#",
+    youtube: "#",
+  },
+};
+
+export const nav = [
+  { label: "الرئيسية", href: "/#home" },
+  { label: "من نحن", href: "/#about" },
+  { label: "خدماتنا", href: "/#services" },
+  { label: "الباقات", href: "/#packages" },
+  { label: "مشروعاتنا", href: "/projects" },
+  { label: "تواصل معنا", href: "/#contact" },
+];
+
+/* ---------------- Stats ---------------- */
+export const stats = [
+  { value: 12, suffix: "+", label: "سنة خبرة" },
+  { value: 450, suffix: "+", label: "مشروع منفّذ" },
+  { value: 98, suffix: "%", label: "رضا العملاء" },
+  { value: 60, suffix: "+", label: "مهندس وفني" },
+];
+
+/* ---------------- Services ---------------- */
+export type Service = {
+  slug: string;
+  no: string;
+  title: string;
+  en: string;
+  short: string;
+  points: string[];
+  image: string;
+};
+
+export const services: Service[] = [
+  {
+    slug: "finishing",
+    no: "01",
+    title: "الديكور والتشطيبات",
+    en: "Finishing & Decor",
+    short: "تشطيب متكامل من المحارة حتى التسليم على المفتاح بأعلى معايير الجودة.",
+    points: ["محارة وسباكة وكهرباء", "أرضيات رخام وبورسلين وباركيه", "دهانات وتأثيرات ديكورية"],
+    image: IMG.livingWarm,
+  },
+  {
+    slug: "interior-design",
+    no: "02",
+    title: "التصميم الداخلي",
+    en: "Interior Design",
+    short: "تصميمات عصرية وكلاسيكية تعكس شخصيتك وتستغل كل متر في مساحتك.",
+    points: ["مودرن – نيو كلاسيك – بوهو", "اختيار الخامات والألوان", "توزيع إضاءة احترافي"],
+    image: IMG.livingBeige,
+  },
+  {
+    slug: "3d-design",
+    no: "03",
+    title: "تصميمات 3D",
+    en: "3D Visualization",
+    short: "شوف بيتك قبل ما يتنفذ بتصميمات ثلاثية الأبعاد واقعية بكل تفاصيلها.",
+    points: ["رندر واقعي عالي الجودة", "جولات افتراضية 360°", "تعديلات حتى الاعتماد"],
+    image: IMG.livingOpen,
+  },
+  {
+    slug: "consulting",
+    no: "04",
+    title: "التصميمات والاستشارات الهندسية",
+    en: "Engineering Consulting",
+    short: "رسومات تنفيذية ومخططات كهرباء وسباكة وتكييف وإشراف هندسي كامل.",
+    points: ["رسومات تنفيذية", "حصر كميات وتسعير", "إشراف على التنفيذ"],
+    image: IMG.drawing,
+  },
+  {
+    slug: "construction",
+    no: "05",
+    title: "الإنشاءات والمقاولات",
+    en: "Construction",
+    short: "تنفيذ أعمال الإنشاءات الخرسانية والمباني بأعلى معايير السلامة.",
+    points: ["هياكل خرسانية", "أعمال مباني وعزل", "ترميم وتدعيم"],
+    image: IMG.construction,
+  },
+  {
+    slug: "project-management",
+    no: "06",
+    title: "إدارة المشروعات",
+    en: "Project Management",
+    short: "نخطط وندير مشروعك بجدول زمني واضح وتقارير دورية لحد التسليم.",
+    points: ["جدول زمني ملزم", "تقارير أسبوعية بالصور", "ضبط التكلفة والجودة"],
+    image: IMG.site,
+  },
+  {
+    slug: "kitchens",
+    no: "07",
+    title: "تصميم وتنفيذ المطابخ",
+    en: "Kitchens",
+    short: "مطابخ عصرية بخامات HPL وأكريليك وخشب طبيعي وإكسسوارات أوروبية.",
+    points: ["تصميم حسب المساحة", "خامات مقاومة للرطوبة", "ضمان على التصنيع"],
+    image: IMG.kitchenIsland,
+  },
+  {
+    slug: "doors",
+    no: "08",
+    title: "الأبواب المصفحة والأعمال المعدنية",
+    en: "Security Doors & Metal",
+    short: "أبواب مصفحة وأعمال كريتال ودرابزين بتصميمات أنيقة وأمان عالي.",
+    points: ["أبواب مصفحة معتمدة", "درابزين ستانلس وزجاج", "أعمال حدادة فنية"],
+    image: IMG.metalwork,
+  },
+  {
+    slug: "landscape",
+    no: "09",
+    title: "لاند سكيب وأنظمة ري حديثة",
+    en: "Landscape",
+    short: "تنسيق حدائق وتراسات وحمامات سباحة مع أنظمة ري أوتوماتيكية.",
+    points: ["تنسيق حدائق وتراسات", "نجيل صناعي وطبيعي", "ري ذكي بالتنقيط"],
+    image: IMG.villaPool2,
+  },
+];
+
+/* ---------------- Packages (باقات التشطيبات) ---------------- */
+export const packages = [
+  {
+    name: "الباقة الاقتصادية",
+    en: "Essential",
+    price: "3,500",
+    unit: "ج.م / م²",
+    featured: false,
+    features: [
+      "محارة وتأسيس سباكة وكهرباء",
+      "سيراميك أرضيات وحوائط فرز أول",
+      "دهانات بلاستيك 3 أوجه",
+      "أطقم صحية محلية ممتازة",
+      "باب شقة خشب وأبواب داخلية",
+      "إشراف هندسي",
+    ],
+  },
+  {
+    name: "باقة سوبر لوكس",
+    en: "Super Lux",
+    price: "5,500",
+    unit: "ج.م / م²",
+    featured: true,
+    features: [
+      "كل مميزات الباقة الاقتصادية",
+      "بورسلين أرضيات مقاسات كبيرة",
+      "أسقف جبس بورد وإضاءة مخفية",
+      "دهانات جوتن / سايبس",
+      "أطقم صحية مستوردة",
+      "تصميم 3D للريسبشن",
+      "ضمان سنتين",
+    ],
+  },
+  {
+    name: "باقة ألترا لوكس",
+    en: "Ultra Lux",
+    price: "8,000",
+    unit: "ج.م / م²",
+    featured: false,
+    features: [
+      "كل مميزات سوبر لوكس",
+      "رخام طبيعي وباركيه HDF",
+      "تكسيات خشب وبديل رخام",
+      "سمارت هوم وتحكم بالإضاءة",
+      "مطبخ ودواليب حسب التصميم",
+      "تصميم 3D لكل المساحات",
+      "ضمان 5 سنوات",
+    ],
+  },
+];
+
+/* ---------------- Projects ---------------- */
+export type ProjectCategory = "residential" | "villas" | "administrative" | "commercial";
+
+export const categories: { key: ProjectCategory | "all"; label: string }[] = [
+  { key: "all", label: "الكل" },
+  { key: "residential", label: "شقق سكنية" },
+  { key: "villas", label: "فلل" },
+  { key: "administrative", label: "مقرات إدارية" },
+  { key: "commercial", label: "تجاري" },
+];
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: ProjectCategory;
+  location: string;
+  area: string;
+  duration: string;
+  year: string;
+  style: string;
+  cover: string;
+  gallery: string[];
+  summary: string;
+  description: string;
+  scope: string[];
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "villa-new-cairo",
+    title: "فيلا مودرن – التجمع الخامس",
+    category: "villas",
+    location: "التجمع الخامس، القاهرة الجديدة",
+    area: "520 م²",
+    duration: "7 شهور",
+    year: "2026",
+    style: "Modern Luxury",
+    cover: IMG.villaNight,
+    gallery: [IMG.villaNight, IMG.livingOpen, IMG.kitchenIsland, IMG.bedroomDark, IMG.villaPool],
+    summary: "تصميم وتنفيذ كامل لفيلا مستقلة بتشطيب ألترا لوكس على المفتاح.",
+    description:
+      "تم تنفيذ جميع أعمال التشطيبات الداخلية والخارجية للفيلا بداية من الواجهات والحمام السباحة وحتى أدق تفاصيل الديكور الداخلي، مع نظام سمارت هوم متكامل وإضاءة معمارية للواجهات.",
+    scope: ["تصميم 3D", "واجهات HPL", "رخام طبيعي", "سمارت هوم", "لاند سكيب", "حمام سباحة"],
+    featured: true,
+  },
+  {
+    slug: "apartment-sheikh-zayed",
+    title: "شقة نيو كلاسيك – الشيخ زايد",
+    category: "residential",
+    location: "الحي الثامن، الشيخ زايد",
+    area: "210 م²",
+    duration: "4 شهور",
+    year: "2026",
+    style: "Neo Classic",
+    cover: IMG.livingBeige,
+    gallery: [IMG.livingBeige, IMG.diningRed, IMG.bedroomWhite, IMG.kitchenWhite],
+    summary: "تشطيب سوبر لوكس لشقة 3 غرف بستايل نيو كلاسيك دافئ.",
+    description:
+      "تصميم وتنفيذ أعمال الديكورات والتشطيبات لشقة مكونة من 3 غرف وريسبشن كبير، مع أسقف جبس بورد وبانوهات وإضاءة مخفية وأرضيات بورسلين إسباني.",
+    scope: ["جبس بورد", "بورسلين إسباني", "دهانات ديكورية", "مطبخ أكريليك"],
+    featured: true,
+  },
+  {
+    slug: "apartment-madinaty",
+    title: "شقة مودرن – مدينتي",
+    category: "residential",
+    location: "مدينتي، القاهرة الجديدة",
+    area: "165 م²",
+    duration: "3 شهور",
+    year: "2025",
+    style: "Modern",
+    cover: IMG.livingWarm,
+    gallery: [IMG.livingWarm, IMG.livingYellow, IMG.bedroomLight, IMG.bathroom],
+    summary: "مساحات مفتوحة وإضاءة طبيعية وألوان هادئة.",
+    description:
+      "تنفيذ وتشطيب شقة بمدينتي على المفتاح، مع دمج المطبخ بالريسبشن لعمل مساحة مفتوحة وتكسيات خشب بالحوائط الرئيسية.",
+    scope: ["هدم وتعديل", "تكسيات خشب", "باركيه", "إضاءة تراك"],
+    featured: true,
+  },
+  {
+    slug: "admin-hq-dokki",
+    title: "مقر إداري لشركة تأمين – الدقي",
+    category: "administrative",
+    location: "الدقي، الجيزة",
+    area: "1,200 م²",
+    duration: "6 شهور",
+    year: "2025",
+    style: "Corporate",
+    cover: IMG.officeHall,
+    gallery: [IMG.officeHall, IMG.officeLoft, IMG.officeLounge],
+    summary: "تصميم وتنفيذ مقر إداري متكامل على 4 أدوار.",
+    description:
+      "تصميم وتنفيذ أعمال التشطيبات والديكورات للمقر الإداري المكون من 4 أدوار متكررة، تشمل قاعات اجتماعات ومكاتب مفتوحة وأنظمة تكييف مركزي وشبكات.",
+    scope: ["قواطيع زجاج", "أسقف معلقة", "أرضيات فينيل", "تكييف مركزي", "شبكات"],
+    featured: true,
+  },
+  {
+    slug: "villa-october",
+    title: "فيلا – كمبوند بالسادس من أكتوبر",
+    category: "villas",
+    location: "6 أكتوبر، الجيزة",
+    area: "380 م²",
+    duration: "6 شهور",
+    year: "2025",
+    style: "Contemporary",
+    cover: IMG.villaPool,
+    gallery: [IMG.villaPool, IMG.livingGlass, IMG.livingStairs, IMG.bedroomGreen],
+    summary: "فيلا عصرية بواجهات بيضاء وحمام سباحة.",
+    description:
+      "تنفيذ أعمال التشطيبات الخارجية والداخلية وتنسيق الحديقة وحمام السباحة مع واجهات زجاجية كبيرة لإدخال الضوء الطبيعي.",
+    scope: ["واجهات", "زجاج سيكوريت", "حمام سباحة", "لاند سكيب"],
+    featured: true,
+  },
+  {
+    slug: "showroom-mohandessin",
+    title: "أتيليه أزياء – المهندسين",
+    category: "commercial",
+    location: "شارع أحمد عرابي، المهندسين",
+    area: "240 م²",
+    duration: "2.5 شهر",
+    year: "2025",
+    style: "Boutique",
+    cover: IMG.livingPink,
+    gallery: [IMG.livingPink, IMG.livingBoho, IMG.hallway],
+    summary: "تصميم وتشطيب عالي المستوى لأتيليه مصمم أزياء.",
+    description:
+      "تصميم هوية بصرية داخلية متكاملة للأتيليه تعكس فخامة العلامة التجارية، مع غرف قياس وإضاءة عرض احترافية.",
+    scope: ["تصميم هوية", "إضاءة عرض", "تكسيات", "واجهة زجاج"],
+    featured: true,
+  },
+  {
+    slug: "apartment-nasr-city",
+    title: "شقة – كمبوند بمدينة نصر",
+    category: "residential",
+    location: "مدينة نصر، القاهرة",
+    area: "180 م²",
+    duration: "3.5 شهر",
+    year: "2024",
+    style: "Modern Classic",
+    cover: IMG.livingGrey,
+    gallery: [IMG.livingGrey, IMG.livingBlue, IMG.bedroomDark],
+    summary: "تجديد شامل لشقة قديمة وتحويلها لتصميم عصري.",
+    description: "تجديد كامل للشقة يشمل تغيير التأسيسات بالكامل وإعادة توزيع المساحات وتشطيب سوبر لوكس.",
+    scope: ["تجديد تأسيسات", "إعادة توزيع", "بورسلين", "دهانات"],
+  },
+  {
+    slug: "apartment-maadi",
+    title: "شقة – زهراء المعادي",
+    category: "residential",
+    location: "زهراء المعادي، القاهرة",
+    area: "150 م²",
+    duration: "3 شهور",
+    year: "2024",
+    style: "Scandinavian",
+    cover: IMG.livingBright,
+    gallery: [IMG.livingBright, IMG.kitchenGrey, IMG.bedroomLight],
+    summary: "ستايل إسكندنافي بسيط بألوان فاتحة وخشب طبيعي.",
+    description: "تشطيب وتسليم على المفتاح بستايل إسكندنافي، مع مطبخ مفتوح ودواليب مدفونة.",
+    scope: ["باركيه", "مطبخ HPL", "دواليب", "إضاءة"],
+  },
+  {
+    slug: "bank-branch",
+    title: "تطوير فرع بنكي – وسط البلد",
+    category: "administrative",
+    location: "وسط البلد، القاهرة",
+    area: "650 م²",
+    duration: "4 شهور",
+    year: "2024",
+    style: "Corporate",
+    cover: IMG.officeLoft,
+    gallery: [IMG.officeLoft, IMG.officeHall, IMG.officeLounge],
+    summary: "تجديد وتطوير فرع بنكي مع الحفاظ على استمرار العمل.",
+    description: "تطوير وتجديد الفرع على مراحل ليلية لضمان عدم توقف العمل، مع تحديث الهوية والأنظمة.",
+    scope: ["عمل على مراحل", "هوية بصرية", "أنظمة أمان", "تكييف"],
+  },
+  {
+    slug: "villa-sahel",
+    title: "شاليه فاخر – الساحل الشمالي",
+    category: "villas",
+    location: "الساحل الشمالي",
+    area: "290 م²",
+    duration: "5 شهور",
+    year: "2024",
+    style: "Coastal",
+    cover: IMG.villaPool3,
+    gallery: [IMG.villaPool3, IMG.livingPanorama, IMG.bedroomWhite],
+    summary: "شاليه صيفي بإطلالة على البحر وتصميم مفتوح.",
+    description: "تصميم وتشطيب شاليه بألوان مستوحاة من البحر وخامات مقاومة للرطوبة والملوحة.",
+    scope: ["خامات مقاومة للرطوبة", "تراسات", "حمام سباحة", "إضاءة خارجية"],
+  },
+  {
+    slug: "clothing-store",
+    title: "محل ملابس – طابقين",
+    category: "commercial",
+    location: "السيدة زينب، القاهرة",
+    area: "320 م²",
+    duration: "2 شهر",
+    year: "2023",
+    style: "Retail",
+    cover: IMG.livingWood,
+    gallery: [IMG.livingWood, IMG.hallway, IMG.livingBoho],
+    summary: "تنفيذ ديكورات محل ملابس من طابقين بأحدث التصميمات.",
+    description: "تنفيذ جميع أعمال الديكورات للمحل المكون من طابقين، مع سلم داخلي ووحدات عرض مصنعة خصيصاً.",
+    scope: ["وحدات عرض", "سلم داخلي", "واجهة", "إضاءة"],
+  },
+  {
+    slug: "duplex-shorouk",
+    title: "دوبلكس – مدينة الشروق",
+    category: "residential",
+    location: "مدينة الشروق",
+    area: "310 م²",
+    duration: "5 شهور",
+    year: "2023",
+    style: "Modern",
+    cover: IMG.livingStairs,
+    gallery: [IMG.livingStairs, IMG.stairs, IMG.kitchenWhite, IMG.bedroomGreen],
+    summary: "دوبلكس بسلم معلق وتصميم مفتوح على دورين.",
+    description: "تصميم وتنفيذ دوبلكس على دورين مع سلم خشب معلق ودرابزين زجاج وإضاءة مدروسة.",
+    scope: ["سلم معلق", "درابزين زجاج", "باركيه", "سمارت هوم"],
+  },
+];
+
+/* ---------------- Process ---------------- */
+export const processSteps = [
+  { title: "التواصل والمعاينة", desc: "نزور موقعك مجاناً، نسمع احتياجاتك ونرفع المقاسات بدقة." },
+  { title: "التصميم والتسعير", desc: "نجهز التصميم الـ 3D وعرض سعر تفصيلي واضح بدون مفاجآت." },
+  { title: "التعاقد والجدول الزمني", desc: "عقد رسمي بمواصفات الخامات وجدول زمني ملزم لكل مرحلة." },
+  { title: "التنفيذ والمتابعة", desc: "فريق متخصص وإشراف هندسي يومي وتقارير مصورة أسبوعياً." },
+  { title: "التسليم والضمان", desc: "نسلمك على المفتاح في الميعاد مع ضمان مكتوب وخدمة ما بعد البيع." },
+];
+
+/* ---------------- Why us ---------------- */
+export const whyUs = [
+  { title: "التزام بالمواعيد", desc: "جدول زمني مكتوب في العقد وغرامة تأخير لصالحك." },
+  { title: "شفافية في الأسعار", desc: "عرض سعر تفصيلي بالبند والكمية، ومفيش أي تكاليف مخفية." },
+  { title: "خامات أصلية", desc: "بنتعامل مع موردين معتمدين وبنوريك الخامات قبل التركيب." },
+  { title: "ضمان حقيقي", desc: "ضمان مكتوب يصل إلى 5 سنوات وصيانة دورية." },
+];
+
+/* ---------------- Testimonials ---------------- */
+export const testimonials = [
+  { name: "أحمد محمود", role: "فيلا – التجمع الخامس", text: "من أول معاينة لحد التسليم كان فيه احترافية ووضوح. الفيلا اتسلمت أحلى من التصميم الـ 3D نفسه." },
+  { name: "سارة علي", role: "شقة – الشيخ زايد", text: "أكتر حاجة فرقت معايا المتابعة الأسبوعية بالصور. كنت مسافرة وكنت مطمنة على كل تفصيلة." },
+  { name: "م. محمد حسن", role: "مقر إداري – الدقي", text: "جهزوا المقر بتاعنا في وقت قياسي ومن غير ما يعطلوا شغلنا. فريق محترم جداً." },
+  { name: "منى إبراهيم", role: "شقة – مدينتي", text: "الأسعار كانت واضحة من الأول ومفيش ولا جنيه زيادة. وجودة الشغل ممتازة." },
+];
+
+/* ---------------- Team ---------------- */
+export const team = [
+  { name: "م. أحمد السيد", role: "المدير التنفيذي" },
+  { name: "م. ياسمين فؤاد", role: "رئيس قسم التصميم الداخلي" },
+  { name: "م. كريم عادل", role: "مدير المشروعات" },
+  { name: "م. عمر خالد", role: "مهندس موقع أول" },
+];
+
+/* ---------------- Brands (الخامات اللي بنشتغل بيها) ---------------- */
+export const brands = [
+  "Jotun", "Sipes", "GROHE", "Duravit", "Ideal Standard", "Schneider", "Legrand", "Cleopatra", "Knauf", "Porcelanosa",
+];
+
+/* ---------------- FAQ ---------------- */
+export const faqs = [
+  { q: "هل المعاينة مجانية؟", a: "أيوه، المعاينة ورفع المقاسات مجاناً تماماً داخل القاهرة الكبرى والجيزة." },
+  { q: "المدة المتوقعة لتشطيب شقة؟", a: "شقة متوسطة (150–200م²) بتاخد من 3 لـ 4 شهور حسب الباقة وحجم الأعمال." },
+  { q: "هل فيه نظام تقسيط أو دفعات؟", a: "الدفع بيكون على دفعات مرتبطة بمراحل التنفيذ المتفق عليها في العقد." },
+  { q: "هل أقدر أشوف التصميم قبل التنفيذ؟", a: "طبعاً، بنعملك تصميم 3D واقعي ومش بنبدأ التنفيذ غير بعد اعتمادك النهائي." },
+  { q: "إيه الضمان اللي بتقدموه؟", a: "ضمان مكتوب من سنتين لـ 5 سنين حسب الباقة على التأسيسات والأعمال المنفذة." },
+];
