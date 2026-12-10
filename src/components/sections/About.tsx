@@ -79,11 +79,11 @@ export default function About() {
       <div className="mx-auto grid w-[min(1320px,92%)] items-center gap-16 lg:grid-cols-2 lg:gap-24">
         <div className="relative h-[560px] md:h-[680px]">
           <div className="ab-img absolute right-0 top-0 h-[85%] w-[78%] overflow-hidden rounded-[2rem]">
-            <Image src={IMG.livingOpen} alt="تصميم داخلي" fill loading="eager" sizes="(max-width:1024px) 80vw, 40vw" className="object-cover" />
+            <Image src={IMG.realDressing1} alt="غرفة ملابس من تنفيذ EMS" fill loading="eager" sizes="(max-width:1024px) 80vw, 40vw" className="object-cover" />
           </div>
           <div className="ab-img-small absolute bottom-0 left-0 h-[45%] w-[52%]">
             <div className="ab-img relative h-full w-full overflow-hidden rounded-[2rem] border-8 border-cream">
-              <Image src={IMG.kitchenIsland} alt="مطبخ" fill loading="eager" sizes="30vw" className="object-cover" />
+              <Image src={IMG.realKitchen1} alt="مطبخ مودرن من تنفيذ EMS" fill loading="eager" sizes="30vw" className="object-cover" />
             </div>
           </div>
           {/* rotating badge */}

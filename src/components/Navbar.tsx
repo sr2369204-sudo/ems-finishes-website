@@ -200,27 +200,27 @@ export default function Navbar() {
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 <Link
-                  href="/projects/villa-new-cairo"
+                  href="/projects/ems-luxury-apartment"
                   onClick={() => toggle(false)}
                   className="m-feat relative h-24 overflow-hidden rounded-2xl border border-white/15"
                 >
-                  <Image src={IMG.villaNight} alt="فيلا التجمع" fill sizes="45vw" className="object-cover" />
+                  <Image src={IMG.realReception1} alt="تشطيب شقة مودرن" fill sizes="45vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-2.5">
-                    <p className="text-xs font-extrabold text-white">فيلا التجمع الخامس</p>
-                    <p className="text-[10px] text-sand">ألترا لوكس · 520 م²</p>
+                    <p className="text-xs font-extrabold text-white">شقة مودرن · EMS</p>
+                    <p className="text-[10px] text-sand">ألترا لوكس · 220 م²</p>
                   </div>
                 </Link>
                 <Link
-                  href="/projects/apartment-sheikh-zayed"
+                  href="/projects/ems-walkin-dressing"
                   onClick={() => toggle(false)}
                   className="m-feat relative h-24 overflow-hidden rounded-2xl border border-white/15"
                 >
-                  <Image src={IMG.livingWarm} alt="شقة الشيخ زايد" fill sizes="45vw" className="object-cover" />
+                  <Image src={IMG.realDressing1} alt="دريسنج روم EMS" fill sizes="45vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-2.5">
-                    <p className="text-xs font-extrabold text-white">شقة الشيخ زايد</p>
-                    <p className="text-[10px] text-sand">نيو كلاسيك · 210 م²</p>
+                    <p className="text-xs font-extrabold text-white">غرفة ملابس خشب</p>
+                    <p className="text-[10px] text-sand">تنفيذ حقيقي · ليد داخلي</p>
                   </div>
                 </Link>
               </div>

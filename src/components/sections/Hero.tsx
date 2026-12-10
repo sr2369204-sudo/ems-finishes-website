@@ -84,7 +84,7 @@ export default function Hero() {
       {/* Background image */}
       <div className="h-reveal absolute inset-0">
         <div className="h-img-wrap absolute inset-0">
-          <Image src={IMG.livingWarm} alt="تشطيب داخلي فاخر" fill preload fetchPriority="high" sizes="100vw" className="h-img object-cover" />
+          <Image src={IMG.realReception1} alt="تشطيب داخلي فاخر من تنفيذ EMS" fill preload fetchPriority="high" sizes="100vw" className="h-img object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-l from-ink/95 via-ink/75 to-ink/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/55" />
@@ -156,18 +156,18 @@ export default function Hero() {
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
             <div className="h-card h-float w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/15 bg-ink/75 p-3 shadow-2xl lg:bg-white/10 lg:backdrop-blur-md">
               <div className="relative h-44 overflow-hidden rounded-[1.4rem] sm:h-56">
-                <Image src={IMG.villaNight} alt="فيلا التجمع الخامس" fill preload fetchPriority="high" sizes="(max-width:768px) 92vw, 380px" className="object-cover" />
+                <Image src={IMG.realKitchen1} alt="مطبخ مودرن من تنفيذ EMS" fill preload fetchPriority="high" sizes="(max-width:768px) 92vw, 380px" className="object-cover" />
                 <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[11px] font-bold text-sand">
-                  أحدث تنفيذ
+                  تنفيذ حقيقي · EMS
                 </span>
               </div>
               <div className="flex items-center justify-between px-2 pb-1.5 pt-3.5">
                 <div>
-                  <p className="text-sm font-extrabold text-white sm:text-base">فيلا – التجمع الخامس</p>
-                  <p className="text-xs text-white/65">ألترا لوكس · 520 م² · تسليم ع المفتاح</p>
+                  <p className="text-sm font-extrabold text-white sm:text-base">تشطيب شقة ومطبخ مودرن</p>
+                  <p className="text-xs text-white/65">ألترا لوكس · تسليم على المفتاح</p>
                 </div>
                 <Link
-                  href="/projects/villa-new-cairo"
+                  href="/projects/ems-luxury-apartment"
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand font-bold text-ink transition hover:scale-105"
                   data-cursor="شوف"
                 >
