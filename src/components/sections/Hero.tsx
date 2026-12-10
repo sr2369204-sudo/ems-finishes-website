@@ -163,10 +163,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Live Auto-Playing 9:16 Hero Reel Card — centered on mobile, end-aligned on desktop */}
+          {/* Live Auto-Playing 9:16 Hero Reel Card with frosted glass footer */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="h-card h-float w-full max-w-[270px] overflow-hidden rounded-[2.2rem] border-2 border-sand/30 bg-ink/85 p-2.5 shadow-2xl sm:max-w-[300px] lg:max-w-[320px]">
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.7rem] bg-ink">
+            <div className="h-card h-float w-full max-w-[280px] overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md sm:max-w-[310px] lg:max-w-[330px]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.45rem] bg-ink">
                 <video
                   ref={videoRef}
                   src="/videos/ems-reel.mp4"
@@ -179,18 +179,31 @@ export default function Hero() {
                   onClick={toggleSound}
                   className="h-full w-full cursor-pointer object-cover"
                 />
-                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-[10px] font-bold text-sand">
+                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-[10px] font-bold text-sand backdrop-blur-sm">
                   تنفيذ حقيقي · EMS
                 </span>
                 <button
                   type="button"
                   onClick={toggleSound}
                   aria-label={muted ? "تشغيل الصوت" : "كتم الصوت"}
-                  className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-sand/50 bg-ink/85 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-lg transition hover:bg-brown"
+                  className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-sand/50 bg-ink/80 px-3 py-1.5 text-[11px] font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-brown"
                 >
                   <span>{muted ? "🔇" : "🔊"}</span>
                   <span>{muted ? "تشغيل الصوت" : "الصوت شغّال"}</span>
                 </button>
+              </div>
+              <div className="flex items-center justify-between px-2 pb-1 pt-3.5">
+                <div>
+                  <p className="text-sm font-extrabold text-white sm:text-base">تشطيب شقة ومطبخ مودرن</p>
+                  <p className="text-xs text-white/70">ألترا لوكس · تسليم على المفتاح</p>
+                </div>
+                <Link
+                  href="/projects/ems-luxury-apartment"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand font-bold text-ink transition hover:scale-105"
+                  data-cursor="شوف"
+                >
+                  ↖
+                </Link>
               </div>
             </div>
           </div>
