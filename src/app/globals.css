@@ -15,6 +15,23 @@
 
 html {
   scroll-behavior: auto;
+  overflow-x: clip;
+  background: var(--color-ink);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brown) var(--color-ink);
+}
+html::-webkit-scrollbar {
+  width: 6px;
+}
+html::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+html::-webkit-scrollbar-thumb {
+  background: var(--color-brown);
+  border-radius: 9999px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--color-wood);
 }
 html.lenis,
 html.lenis body {
@@ -28,7 +45,8 @@ body {
   background: var(--color-cream);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
 }
 
 ::selection {
