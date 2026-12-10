@@ -14,28 +14,48 @@ export default function About() {
 
   useGSAP(
     () => {
-      // image clip reveals + parallax
+      // image clip reveals
       gsap.utils.toArray<HTMLElement>(".ab-img").forEach((el, i) => {
         gsap.fromTo(
           el,
           { clipPath: "inset(100% 0 0 0)" },
-          { clipPath: "inset(0% 0 0 0)", duration: 1.5, ease: "power4.inOut", delay: i * 0.2, scrollTrigger: { trigger: el, start: "top 85%" } },
-        );
-        gsap.fromTo(
-          el.querySelector("img"),
-          { scale: 1.3, yPercent: -10 },
-          { scale: 1.05, yPercent: 10, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+          {
+            clipPath: "inset(0% 0 0 0)",
+            duration: 1.2,
+            ease: "power4.inOut",
+            delay: i * 0.15,
+            clearProps: "clipPath",
+            scrollTrigger: { trigger: el, start: "top 86%" },
+          },
         );
       });
-      gsap.to(".ab-img-small", { yPercent: -35, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.to(".ab-badge", { rotate: 360, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
 
-      // scroll-highlight story text
-      gsap.fromTo(
-        ".ab-story .w",
-        { opacity: 0.12 },
-        { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: ".ab-story", start: "top 80%", end: "bottom 45%", scrub: true } },
-      );
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        gsap.utils.toArray<HTMLElement>(".ab-img").forEach((el) => {
+          gsap.fromTo(
+            el.querySelector("img"),
+            { scale: 1.25, yPercent: -8 },
+            { scale: 1.05, yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+          );
+        });
+        gsap.to(".ab-img-small", { yPercent: -30, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.to(".ab-badge", { rotate: 360, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.fromTo(
+          ".ab-story .w",
+          { opacity: 0.15 },
+          { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: ".ab-story", start: "top 80%", end: "bottom 45%", scrub: true } },
+        );
+      });
+
+      mm.add("(max-width: 1023px)", () => {
+        gsap.to(".ab-badge", { rotate: 360, duration: 18, repeat: -1, ease: "none", force3D: true });
+        gsap.fromTo(
+          ".ab-story",
+          { opacity: 0.2, y: 24 },
+          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".ab-story", start: "top 85%" } },
+        );
+      });
 
       // counters
       gsap.utils.toArray<HTMLElement>(".ab-count").forEach((el) => {

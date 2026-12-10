@@ -19,33 +19,51 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      gsap.set("h1 .word-inner", { yPercent: 120, rotate: -3 });
-      gsap.set([".h-fade", ".h-card", ".h-pill"], { opacity: 0, y: 32 });
-      gsap.set(".h-line", { scaleX: 0 });
-      gsap.set(".h-img", { scale: 1.28 });
-      gsap.set(".h-reveal", { clipPath: "inset(0 0 100% 0)" });
-
-      const intro = () => {
+      let played = false;
+      const playIntro = () => {
+        if (played) return;
+        played = true;
         gsap
           .timeline()
-          .to(".h-reveal", { clipPath: "inset(0 0 0% 0)", duration: 1.25, ease: "power4.inOut" })
-          .to(".h-img", { scale: 1.08, duration: 2.2, ease: "power3.out" }, "<")
-          .to(".h-line", { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, "-=1.3")
-          .to("h1 .word-inner", { yPercent: 0, rotate: 0, stagger: 0.08, duration: 1.1, ease: "power4.out" }, "-=1.05")
-          .to(".h-fade", { opacity: 1, y: 0, stagger: 0.1, duration: 0.85 }, "-=0.75")
-          .to(".h-pill", { opacity: 1, y: 0, stagger: 0.08, duration: 0.7, ease: "back.out(1.4)" }, "-=0.55")
-          .to(".h-card", { opacity: 1, y: 0, duration: 0.9, ease: "back.out(1.3)" }, "-=0.55")
-          .from(".h-giant-in", { xPercent: 18, opacity: 0, duration: 1.5, ease: "power2.out" }, "<-0.5");
+          .fromTo(".h-img", { scale: 1.15 }, { scale: 1.04, duration: 1.6, ease: "power3.out" })
+          .fromTo(".h-line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, "<+0.1")
+          .fromTo(
+            "h1 .word-inner",
+            { yPercent: 110, rotate: -2 },
+            { yPercent: 0, rotate: 0, stagger: 0.06, duration: 0.9, ease: "power4.out", clearProps: "transform" },
+            "<+0.05",
+          )
+          .fromTo(
+            ".h-fade",
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, stagger: 0.08, duration: 0.7, clearProps: "transform,opacity" },
+            "-=0.55",
+          )
+          .fromTo(
+            ".h-pill",
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, stagger: 0.06, duration: 0.6, ease: "back.out(1.3)", clearProps: "transform,opacity" },
+            "-=0.45",
+          )
+          .fromTo(
+            ".h-card",
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.75, ease: "power3.out", clearProps: "transform,opacity" },
+            "-=0.45",
+          )
+          .fromTo(".h-giant-in", { xPercent: 14, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<-0.3");
       };
-      const off = onSiteReady(intro);
 
-      // subtle continuous ambient motion
-      gsap.to(".h-float", { y: -10, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
-      gsap.to(".h-scroll-dot", { y: 14, repeat: -1, yoyo: true, duration: 1, ease: "sine.inOut" });
+      const off = onSiteReady(playIntro);
+      // Safety fallback: never allow Hero to stay un-animated if event already fired or lagged
+      const fallback = window.setTimeout(playIntro, 1800);
 
-      // scroll parallax (desktop only for smoother mobile scrolling)
+      // Ambient motion + scroll parallax on desktop only (saves mobile GPU)
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
+        gsap.to(".h-float", { y: -10, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".h-scroll-dot", { y: 14, repeat: -1, yoyo: true, duration: 1, ease: "sine.inOut" });
+
         const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
         gsap.to(".h-img-wrap", { yPercent: 22, ease: "none", scrollTrigger: st });
         gsap.to(".h-content", { yPercent: -24, opacity: 0, ease: "none", scrollTrigger: { ...st, end: "75% top" } });
@@ -53,7 +71,10 @@ export default function Hero() {
         gsap.to(".h-card", { rotate: -6, yPercent: -45, ease: "none", scrollTrigger: st });
       });
 
-      return off;
+      return () => {
+        off();
+        window.clearTimeout(fallback);
+      };
     },
     { scope: root },
   );

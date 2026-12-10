@@ -18,8 +18,11 @@ export default function Marquee({
   useGSAP(
     () => {
       const track = root.current!.querySelector<HTMLElement>(".mq-track")!;
-      const loop = gsap.to(track, { xPercent: 50, ease: "none", duration: speed, repeat: -1 });
-      loop.totalTime(speed * 500); // allow playing backwards forever
+      const loop = gsap.to(track, { xPercent: 50, ease: "none", duration: speed, repeat: -1, force3D: true });
+      loop.totalTime(speed * 500);
+
+      // Velocity reaction on desktop only so mobile scrolling stays locked at 60fps
+      if (!window.matchMedia("(pointer: fine)").matches) return;
       let dir = 1;
       ScrollTrigger.create({
         trigger: root.current,
@@ -27,7 +30,7 @@ export default function Marquee({
         end: "bottom top",
         onUpdate: (self) => {
           dir = self.direction;
-          const v = Math.min(Math.abs(self.getVelocity()) / 250, 6);
+          const v = Math.min(Math.abs(self.getVelocity()) / 250, 5);
           gsap.to(loop, {
             timeScale: dir * (1 + v),
             duration: 0.25,
