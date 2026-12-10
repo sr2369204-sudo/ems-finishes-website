@@ -163,9 +163,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Edge-to-edge Auto-Playing 9:16 Hero Reel Card with frosted glass footer */}
+          {/* Edge-to-edge Auto-Playing 9:16 Hero Reel Card — blur ONLY on footer so GPU never stutters video */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="h-card h-float w-full max-w-[280px] overflow-hidden rounded-[2rem] bg-white/10 shadow-2xl backdrop-blur-md sm:max-w-[310px] lg:max-w-[330px]">
+            <div className="h-card h-float w-full max-w-[280px] overflow-hidden rounded-[2rem] bg-ink shadow-2xl sm:max-w-[310px] lg:max-w-[330px]">
               <div className="relative aspect-[9/16] w-full overflow-hidden bg-ink">
                 <video
                   ref={videoRef}
@@ -175,24 +175,24 @@ export default function Hero() {
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   onClick={toggleSound}
                   className="h-full w-full cursor-pointer object-cover"
                 />
-                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-[10px] font-bold text-sand backdrop-blur-sm">
+                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-[10px] font-bold text-sand">
                   تنفيذ حقيقي · EMS
                 </span>
                 <button
                   type="button"
                   onClick={toggleSound}
                   aria-label={muted ? "تشغيل الصوت" : "كتم الصوت"}
-                  className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-sand/50 bg-ink/80 px-3 py-1.5 text-[11px] font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-brown"
+                  className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-sand/50 bg-ink/85 px-3 py-1.5 text-[11px] font-bold text-white shadow-lg transition hover:bg-brown"
                 >
                   <span>{muted ? "🔇" : "🔊"}</span>
                   <span>{muted ? "تشغيل الصوت" : "الصوت شغّال"}</span>
                 </button>
               </div>
-              <div className="flex items-center justify-between px-4 py-3.5">
+              <div className="flex items-center justify-between bg-white/10 px-4 py-3.5 backdrop-blur-md">
                 <div>
                   <p className="text-sm font-extrabold text-white sm:text-base">تشطيب شقة ومطبخ مودرن</p>
                   <p className="text-xs text-white/70">ألترا لوكس · تسليم على المفتاح</p>
