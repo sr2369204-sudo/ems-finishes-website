@@ -92,6 +92,7 @@ export const nav = [
   { label: "من نحن", href: "/#about" },
   { label: "خدماتنا", href: "/#services" },
   { label: "الباقات", href: "/#packages" },
+  { label: "حاسبة التكلفة", href: "/#calculator" },
   { label: "مشروعاتنا", href: "/projects" },
   { label: "تواصل معنا", href: "/#contact" },
 ];

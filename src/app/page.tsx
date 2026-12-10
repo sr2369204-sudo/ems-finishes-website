@@ -3,6 +3,7 @@ import Marquee from "@/components/sections/Marquee";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Packages from "@/components/sections/Packages";
+import CalculatorAndReel from "@/components/sections/CalculatorAndReel";
 import ProjectsShowcase from "@/components/sections/ProjectsShowcase";
 import Process from "@/components/sections/Process";
 import WhyUs from "@/components/sections/WhyUs";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <About />
       <Services />
       <Packages />
+      <CalculatorAndReel />
       <ProjectsShowcase />
       <Process />
       <WhyUs />
