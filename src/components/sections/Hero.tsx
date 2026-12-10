@@ -16,7 +16,17 @@ const HERO_BADGES = [
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const [videoOpen, setVideoOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !muted;
+    v.muted = next;
+    if (!next && v.paused) v.play();
+    setMuted(next);
+  };
 
   useGSAP(
     () => {
@@ -153,80 +163,39 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Showcase Card with Hero Video Trigger — centered on mobile, end-aligned on desktop */}
+          {/* Live Auto-Playing 9:16 Hero Reel Card — centered on mobile, end-aligned on desktop */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="h-card h-float w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/15 bg-ink/75 p-3 shadow-2xl lg:bg-white/10 lg:backdrop-blur-md">
-              <button
-                type="button"
-                onClick={() => setVideoOpen(true)}
-                aria-label="تشغيل فيديو تنفيذ EMS"
-                className="group relative block h-48 w-full overflow-hidden rounded-[1.4rem] text-right sm:h-56"
-              >
-                <Image src={IMG.realKitchen1} alt="مطبخ مودرن من تنفيذ EMS" fill preload fetchPriority="high" sizes="(max-width:768px) 92vw, 380px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/20" />
-                <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[11px] font-bold text-sand">
-                  فيديو حقيقي · 18 ثانية
+            <div className="h-card h-float w-full max-w-[270px] overflow-hidden rounded-[2.2rem] border-2 border-sand/30 bg-ink/85 p-2.5 shadow-2xl sm:max-w-[300px] lg:max-w-[320px]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.7rem] bg-ink">
+                <video
+                  ref={videoRef}
+                  src="/videos/ems-reel.mp4"
+                  poster={IMG.realReception1}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onClick={toggleSound}
+                  className="h-full w-full cursor-pointer object-cover"
+                />
+                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-[10px] font-bold text-sand">
+                  تنفيذ حقيقي · EMS
                 </span>
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-sand bg-brown/90 text-white shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                    <svg viewBox="0 0 24 24" className="mr-0.5 h-6 w-6 fill-current">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </span>
-                <span className="absolute bottom-3 right-3 rounded-full bg-ink/75 px-3 py-1 text-[11px] font-bold text-white">
-                  اضغط لمشاهدة التنفيذ بالصوت
-                </span>
-              </button>
-              <div className="flex items-center justify-between px-2 pb-1.5 pt-3.5">
-                <div>
-                  <p className="text-sm font-extrabold text-white sm:text-base">شاهد تنفيذ EMS الحقيقي</p>
-                  <p className="text-xs text-white/65">مطبخ · دريسنج روم · تجاليد خشب</p>
-                </div>
-                <Link
-                  href="/projects/ems-luxury-apartment"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand font-bold text-ink transition hover:scale-105"
-                  data-cursor="شوف"
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-label={muted ? "تشغيل الصوت" : "كتم الصوت"}
+                  className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-sand/50 bg-ink/85 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-lg transition hover:bg-brown"
                 >
-                  ↖
-                </Link>
+                  <span>{muted ? "🔇" : "🔊"}</span>
+                  <span>{muted ? "تشغيل الصوت" : "الصوت شغّال"}</span>
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Hero Fullscreen Video Lightbox — mobile-first 9:16 player */}
-      {videoOpen && (
-        <div
-          onClick={() => setVideoOpen(false)}
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-md"
-        >
-          <button
-            type="button"
-            onClick={() => setVideoOpen(false)}
-            aria-label="إغلاق الفيديو"
-            className="absolute left-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-ink/80 text-lg font-bold text-white transition hover:bg-white hover:text-ink"
-          >
-            ✕
-          </button>
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[360px] overflow-hidden rounded-[2rem] border-2 border-sand/40 bg-ink shadow-2xl sm:max-w-[390px]"
-          >
-            <div className="aspect-[9/16] w-full">
-              <video
-                src="/videos/ems-reel.mp4"
-                poster={IMG.realReception1}
-                autoPlay
-                playsInline
-                controls
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Scroll indicator (desktop) */}
       <div className="absolute bottom-6 right-1/2 z-10 hidden translate-x-1/2 flex-col items-center gap-2 text-[10px] text-white/60 lg:flex">
