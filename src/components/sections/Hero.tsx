@@ -163,10 +163,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Live Auto-Playing 9:16 Hero Reel Card with frosted glass footer */}
+          {/* Edge-to-edge Auto-Playing 9:16 Hero Reel Card with frosted glass footer */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="h-card h-float w-full max-w-[280px] overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md sm:max-w-[310px] lg:max-w-[330px]">
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.45rem] bg-ink">
+            <div className="h-card h-float w-full max-w-[280px] overflow-hidden rounded-[2rem] bg-white/10 shadow-2xl backdrop-blur-md sm:max-w-[310px] lg:max-w-[330px]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden bg-ink">
                 <video
                   ref={videoRef}
                   src="/videos/ems-reel.mp4"
@@ -192,7 +192,7 @@ export default function Hero() {
                   <span>{muted ? "تشغيل الصوت" : "الصوت شغّال"}</span>
                 </button>
               </div>
-              <div className="flex items-center justify-between px-2 pb-1 pt-3.5">
+              <div className="flex items-center justify-between px-4 py-3.5">
                 <div>
                   <p className="text-sm font-extrabold text-white sm:text-base">تشطيب شقة ومطبخ مودرن</p>
                   <p className="text-xs text-white/70">ألترا لوكس · تسليم على المفتاح</p>
