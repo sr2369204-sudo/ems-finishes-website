@@ -73,17 +73,17 @@ export const company = {
   sloganAr: "نشطّب النهارده .. وتعيش بكرة",
   description:
     "شركة متخصصة في التصميم الداخلي والتشطيبات والديكورات للشقق والفلل والمقرات الإدارية والتجارية، نسلّمك مساحتك على المفتاح بجودة عالية والتزام كامل بالمواعيد.",
-  phone: "+20 100 000 0000",
-  phones: ["+20 100 000 0000", "+20 111 000 0000"],
-  whatsapp: "201000000000", // بالصيغة الدولية بدون + — غيّره لرقمك
-  email: "info@ems-finishes.com",
+  phone: "+20 111 483 8609",
+  phones: ["+20 111 483 8609"],
+  whatsapp: "201114838609",
+  email: "sales@emsegypt-eng.com",
   address: "القاهرة، جمهورية مصر العربية",
   hours: "السبت – الخميس: 10 ص – 8 م",
   socials: {
-    facebook: "#",
-    instagram: "#",
-    tiktok: "#",
-    youtube: "#",
+    facebook: "https://www.facebook.com/profile.php?id=61597707321152",
+    instagram: "https://www.instagram.com/ems.eng.eg",
+    tiktok: "https://www.tiktok.com/@ems.eng.eg",
+    youtube: "",
   },
 };
 
@@ -99,8 +99,8 @@ export const nav = [
 
 /* ---------------- Stats ---------------- */
 export const stats = [
-  { value: 12, suffix: "+", label: "سنة خبرة" },
-  { value: 450, suffix: "+", label: "مشروع منفّذ" },
+  { value: 8, suffix: "+", label: "سنة خبرة" },
+  { value: 150, suffix: "+", label: "مشروع منفّذ" },
   { value: 98, suffix: "%", label: "رضا العملاء" },
   { value: 60, suffix: "+", label: "مهندس وفني" },
 ];

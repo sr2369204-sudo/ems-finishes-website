@@ -9,8 +9,8 @@ import SplitWords from "../SplitWords";
 import Magnetic from "../Magnetic";
 
 const HERO_BADGES = [
-  { v: "+12", l: "سنة خبرة" },
-  { v: "+450", l: "مشروع منفّذ" },
+  { v: "+8", l: "سنة خبرة" },
+  { v: "+150", l: "مشروع منفّذ" },
   { v: "100%", l: "تسليم ع المفتاح" },
 ];
 

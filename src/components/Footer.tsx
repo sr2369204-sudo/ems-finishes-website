@@ -18,6 +18,25 @@ export default function Footer() {
           </Link>
           <p className="text-sm leading-7">{company.description}</p>
           <p className="en mt-4 text-[10px] text-wood">{company.slogan}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {[
+              { label: "Facebook", href: company.socials.facebook },
+              { label: "Instagram", href: company.socials.instagram },
+              { label: "TikTok", href: company.socials.tiktok },
+            ]
+              .filter((s) => s.href && s.href !== "#")
+              .map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="en rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold text-white/80 transition hover:border-sand hover:text-sand"
+                >
+                  {s.label}
+                </a>
+              ))}
+          </div>
         </div>
 
         <div>
