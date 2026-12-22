@@ -42,7 +42,7 @@ export default function Contact() {
       {/* CTA Banner */}
       <div className="mx-auto mb-24 w-[min(1320px,92%)]">
         <div className="ct-reveal relative overflow-hidden rounded-[2.5rem] border border-white/10 p-10 md:p-16">
-          <Image src={IMG.livingBeige} alt="" fill sizes="92vw" className="object-cover opacity-25" />
+          <Image src={IMG.realReception1} alt="" fill sizes="92vw" className="object-cover opacity-25" />
           <div className="absolute inset-0 bg-gradient-to-l from-brown-dark/95 via-brown/85 to-ink/80" />
           <div className="relative flex flex-wrap items-center justify-between gap-8">
             <div className="max-w-2xl">

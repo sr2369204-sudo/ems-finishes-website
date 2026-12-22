@@ -54,7 +54,7 @@ export default function Marquee({
           <div key={k} className="flex shrink-0 items-center">
             {row.map((t, i) => (
               <span key={`${k}-${i}`} className="flex items-center whitespace-nowrap px-8 text-3xl font-extrabold md:text-5xl">
-                <span className={i % 2 ? (dark ? "text-outline" : "text-outline-dark") : ""}>{t}</span>
+                <span className={i % 2 ? (dark ? "text-sand" : "text-brown") : ""}>{t}</span>
                 <span className="mr-16 inline-block h-3 w-3 rotate-45 bg-wood" />
               </span>
             ))}

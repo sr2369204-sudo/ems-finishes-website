@@ -110,7 +110,16 @@ export default function ProjectsShowcase() {
 
         {/* Projects Grid */}
         <div ref={gridRef} className="pj-grid grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {filtered.map((p, idx) => (
+          {filtered.length === 0 ? (
+            <div className="col-span-full rounded-[2rem] border border-dashed border-sand/30 bg-white/5 px-6 py-16 text-center">
+              <span className="inline-block rounded-full bg-brown px-5 py-1.5 text-xs font-bold text-white">قريباً</span>
+              <h3 className="mt-4 text-2xl font-extrabold text-white">جاري رفع مشروعات هذا القسم</h3>
+              <p className="mx-auto mt-2 max-w-md text-sm text-white/65">
+                نعمل حالياً على تجهيز وتوثيق صور مشروعات EMS الحقيقية في هذا التصنيف.
+              </p>
+            </div>
+          ) : (
+            filtered.map((p, idx) => (
             <div
               key={p.slug}
               className={`pj-card ${idx >= mobLimit ? "hidden md:block" : ""} ${
@@ -157,7 +166,7 @@ export default function ProjectsShowcase() {
                 </div>
               </Link>
             </div>
-          ))}
+          )))}
         </div>
 
         {/* Mobile bottom actions: Show +1 more OR go to full portfolio */}

@@ -75,17 +75,27 @@ export default function WhyUs() {
             </p>
           </div>
 
-          <div className="tm-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((m) => (
-              <div key={m.name} className="tm-card rounded-3xl border border-ink/10 bg-cream p-7 text-center">
-                <div className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-2xl bg-brown text-2xl font-extrabold text-white shadow-lg shadow-brown/25">
-                  {m.name.split(" ")[1]?.[0] ?? m.name[0]}
+          {team.length > 0 ? (
+            <div className="tm-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {team.map((m) => (
+                <div key={m.name} className="tm-card rounded-3xl border border-ink/10 bg-cream p-7 text-center">
+                  <div className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-2xl bg-brown text-2xl font-extrabold text-white shadow-lg shadow-brown/25">
+                    {m.name.split(" ")[1]?.[0] ?? m.name[0]}
+                  </div>
+                  <h4 className="text-lg font-extrabold text-ink">{m.name}</h4>
+                  <p className="mt-1 text-sm text-muted">{m.role}</p>
                 </div>
-                <h4 className="text-lg font-extrabold text-ink">{m.name}</h4>
-                <p className="mt-1 text-sm text-muted">{m.role}</p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="tm-grid rounded-[2rem] border border-dashed border-brown/35 bg-cream p-10 text-center md:p-14">
+              <span className="inline-block rounded-full bg-brown px-5 py-1.5 text-xs font-bold text-white">قريباً</span>
+              <h4 className="mt-4 text-2xl font-extrabold text-ink">فريق عمل EMS</h4>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-muted">
+                جاري تجهيز ورفع ملفات وصور مهندسي وفريق عمل شركة EMS.
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Material Brands */}

@@ -38,25 +38,35 @@ export default function Testimonials() {
           title="ثقة عملائنا هي أكبر رصيد لينا"
         />
 
-        <div className="ts-grid grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {testimonials.map((t) => (
-            <div key={t.name} className="ts-card flex flex-col justify-between rounded-[2rem] border border-ink/10 bg-white p-8 shadow-sm">
-              <div>
-                <div className="mb-4 text-sm tracking-widest text-wood">★★★★★</div>
-                <p className="text-[15px] leading-8 text-charcoal">“{t.text}”</p>
-              </div>
-              <div className="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brown font-bold text-white">
-                  {t.name[0]}
-                </div>
+        {testimonials.length > 0 ? (
+          <div className="ts-grid grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {testimonials.map((t) => (
+              <div key={t.name} className="ts-card flex flex-col justify-between rounded-[2rem] border border-ink/10 bg-white p-8 shadow-sm">
                 <div>
-                  <p className="text-sm font-extrabold text-ink">{t.name}</p>
-                  <p className="text-xs text-muted">{t.role}</p>
+                  <div className="mb-4 text-sm tracking-widest text-wood">★★★★★</div>
+                  <p className="text-[15px] leading-8 text-charcoal">“{t.text}”</p>
+                </div>
+                <div className="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brown font-bold text-white">
+                    {t.name[0]}
+                  </div>
+                  <div>
+                    <p className="text-sm font-extrabold text-ink">{t.name}</p>
+                    <p className="text-xs text-muted">{t.role}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="ts-grid mx-auto max-w-2xl rounded-[2rem] border border-dashed border-brown/35 bg-white p-10 text-center shadow-sm md:p-14">
+            <span className="inline-block rounded-full bg-brown px-5 py-1.5 text-xs font-bold text-white">قريباً</span>
+            <h3 className="mt-4 text-2xl font-extrabold text-ink">آراء وتقييمات عملائنا</h3>
+            <p className="mt-2 text-sm leading-7 text-muted">
+              جاري توثيق ورفع آراء وتجارب عملاء EMS الحقيقية قريباً.
+            </p>
+          </div>
+        )}
 
         {/* FAQ */}
         <div className="mx-auto mt-28 max-w-3xl">

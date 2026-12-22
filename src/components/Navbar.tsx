@@ -13,7 +13,7 @@ const NAV_META: Record<string, { en: string; desc: string }> = {
   "/#services": { en: "Services", desc: "9 خدمات متكاملة" },
   "/#supervision": { en: "Cost-Plus", desc: "نظام نسبة الإشراف" },
   "/#calculator": { en: "Calculator", desc: "احسب تكلفة شقتك" },
-  "/projects": { en: "Portfolio", desc: "16 مشروع منفّذ" },
+  "/projects": { en: "Portfolio", desc: "مشروعاتنا الحقيقية" },
   "/#contact": { en: "Contact", desc: "احجز معاينتك" },
 };
 
@@ -209,7 +209,7 @@ export default function Navbar() {
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-2.5">
                     <p className="text-xs font-extrabold text-white">شقة مودرن · EMS</p>
-                    <p className="text-[10px] text-sand">ألترا لوكس · 220 م²</p>
+                    <p className="text-[10px] text-sand">تنفيذ حقيقي · EMS</p>
                   </div>
                 </Link>
                 <Link

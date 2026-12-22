@@ -109,11 +109,19 @@ export default function Services() {
               data-cursor="EMS"
               className="sv-card-desk group relative flex h-[60vh] w-[34vw] min-w-[420px] shrink-0 flex-col justify-end overflow-hidden rounded-[2rem] border border-white/10"
             >
-              <div className="absolute inset-0 overflow-hidden">
-                <div className="sv-img absolute -inset-x-[15%] inset-y-0">
-                  <Image src={s.image} alt={s.title} fill loading="eager" sizes="40vw" className="object-cover transition duration-[1.4s] group-hover:scale-110" />
+              {s.image ? (
+                <div className="absolute inset-0 overflow-hidden">
+                  <div className="sv-img absolute -inset-x-[15%] inset-y-0">
+                    <Image src={s.image} alt={s.title} fill loading="eager" sizes="40vw" className="object-cover transition duration-[1.4s] group-hover:scale-110" />
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brown-dark/60 via-ink to-ink">
+                  <span className="rounded-full border border-sand/35 bg-ink/70 px-5 py-2 text-xs font-bold text-sand">
+                    صور الأعمال قريباً
+                  </span>
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10 transition duration-700 group-hover:via-brown-dark/70" />
               <span className="en absolute left-8 top-6 text-7xl font-bold tracking-tight text-white/15 transition duration-700 group-hover:text-sand/70">
                 {s.no}
@@ -143,7 +151,15 @@ export default function Services() {
                 key={s.slug}
                 className="sv-card-mob relative flex h-[320px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10"
               >
-                <Image src={s.image} alt={s.title} fill loading="eager" sizes="(max-width:640px) 92vw, 46vw" className="object-cover" />
+                {s.image ? (
+                  <Image src={s.image} alt={s.title} fill loading="eager" sizes="(max-width:640px) 92vw, 46vw" className="object-cover" />
+                ) : (
+                  <div className="absolute inset-0 flex items-start justify-end bg-gradient-to-br from-brown-dark/55 via-ink to-ink p-5">
+                    <span className="rounded-full border border-sand/35 bg-ink/80 px-4 py-1 text-[11px] font-bold text-sand">
+                      صور الأعمال قريباً
+                    </span>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/15" />
                 <span className="en absolute left-5 top-4 text-5xl font-bold text-white/15">{s.no}</span>
                 <div className="relative p-6">

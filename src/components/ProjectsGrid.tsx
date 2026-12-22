@@ -101,7 +101,16 @@ export default function ProjectsGrid() {
       {/* Grid */}
       <section className="bg-cream py-20 md:py-28">
         <div ref={gridRef} className="mx-auto grid w-[min(1320px,92%)] gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
+          {list.length === 0 ? (
+            <div className="col-span-full rounded-[2rem] border border-dashed border-brown/35 bg-white px-6 py-16 text-center shadow-sm">
+              <span className="inline-block rounded-full bg-brown px-5 py-1.5 text-xs font-bold text-white">قريباً</span>
+              <h2 className="mt-4 text-2xl font-extrabold text-ink">جاري رفع مشروعات هذا القسم</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+                نعمل حالياً على تجهيز وتوثيق صور مشروعات EMS الحقيقية في هذا التصنيف.
+              </p>
+            </div>
+          ) : (
+            list.map((p) => (
             <div key={p.slug} className="pg-card">
               <Link
                 href={`/projects/${p.slug}`}
@@ -137,7 +146,7 @@ export default function ProjectsGrid() {
                 </div>
               </Link>
             </div>
-          ))}
+          )))}
         </div>
       </section>
     </div>
