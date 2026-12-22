@@ -159,7 +159,7 @@ export default function Contact() {
             <textarea
               name="notes"
               rows={4}
-              placeholder="احكيلنا أكتر عن المشروع أو الباقة اللي بتفكر فيها..."
+              placeholder="احكيلنا أكتر عن وحدتك ومساحتها والستايل اللي بتحبه..."
               className="w-full resize-none rounded-xl border border-white/15 bg-ink/70 px-4 py-3.5 text-white placeholder:text-white/35 focus:border-wood focus:outline-none"
             />
           </div>

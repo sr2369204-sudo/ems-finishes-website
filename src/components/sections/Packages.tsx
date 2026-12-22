@@ -3,12 +3,14 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { packages } from "@/data/site";
+import { supervisionPlans } from "@/data/site";
 import SectionHeading from "../SectionHeading";
+
+const TAB_LABELS = ["إشراف وتنفيذ", "تصميم وإشراف", "إدارة للمغتربين"];
 
 export default function Packages() {
   const root = useRef<HTMLElement>(null);
-  const [mobTab, setMobTab] = useState(1); // Default to Super Lux (most popular)
+  const [mobTab, setMobTab] = useState(1); // Default to Design & Build (most requested)
 
   useGSAP(
     () => {
@@ -57,7 +59,7 @@ export default function Packages() {
     { scope: root },
   );
 
-  // Smooth GSAP transition when switching mobile package tab
+  // Smooth GSAP transition when switching mobile tab
   useGSAP(
     () => {
       const card = root.current?.querySelector(".pk-mob-card");
@@ -71,22 +73,36 @@ export default function Packages() {
     { scope: root, dependencies: [mobTab] },
   );
 
-  const activePkg = packages[mobTab];
+  const activePlan = supervisionPlans[mobTab];
 
   return (
-    <section ref={root} id="packages" className="relative py-20 md:py-36">
+    <section ref={root} id="supervision" className="relative py-20 md:py-36">
       <div className="mx-auto w-[min(1320px,92%)]">
         <SectionHeading
           center
-          eyebrow="باقات التشطيبات"
-          title="اختار الباقة اللي تناسبك"
-          desc="أسعار واضحة للمتر شاملة الخامات والمصنعية والإشراف الهندسي — والسعر النهائي بيتحدد بعد المعاينة."
+          eyebrow="نظام العمل · Cost-Plus"
+          title="نشتغل بنظام نسبة الإشراف الهندسي"
+          desc="بدون باقات مقفولة ولا هوامش ربح خفية — بتدفع التكلفة الفعلية للخامات والمصنعيات بالفواتير الأصلية + نسبة إشراف هندسي واضحة في العقد."
         />
+
+        {/* Quick Cost-Plus Advantage Strip */}
+        <div className="mb-12 grid gap-3 sm:grid-cols-3">
+          {[
+            { t: "100% فواتير أصلية", d: "كل خامة بتتجاب بسعر السوق الحقيقي بدون أي زيادة." },
+            { t: "حرية اختيار كاملة", d: "بتختار ذوقك وخاماتك بنفسك من غير قيود باقة ثابتة." },
+            { t: "كشف حساب أسبوعي", d: "بتعرف كل جنيه اتصرف فين وإمتى أول بأول." },
+          ].map((b) => (
+            <div key={b.t} className="rounded-2xl border border-brown/20 bg-white px-5 py-4 text-center shadow-sm">
+              <p className="text-sm font-extrabold text-brown">{b.t}</p>
+              <p className="mt-1 text-xs text-muted">{b.d}</p>
+            </div>
+          ))}
+        </div>
 
         {/* Mobile: Sleek Segmented Switcher + Focused Card */}
         <div className="lg:hidden">
           <div className="mb-6 grid grid-cols-3 gap-1.5 rounded-2xl border border-ink/10 bg-white p-1.5 shadow-sm">
-            {packages.map((p, idx) => {
+            {supervisionPlans.map((p, idx) => {
               const on = mobTab === idx;
               return (
                 <button
@@ -101,7 +117,7 @@ export default function Packages() {
                       الأكثر طلباً
                     </span>
                   )}
-                  <span className="block">{p.name.replace("الباقة ", "").replace("باقة ", "")}</span>
+                  <span className="block">{TAB_LABELS[idx]}</span>
                 </button>
               );
             })}
@@ -109,32 +125,33 @@ export default function Packages() {
 
           <div
             className={`pk-mob-card rounded-[2rem] p-7 shadow-xl ${
-              activePkg.featured ? "bg-ink text-white" : "border border-ink/10 bg-white text-ink"
+              activePlan.featured ? "bg-ink text-white" : "border border-ink/10 bg-white text-ink"
             }`}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-current/10 pb-6">
-              <div>
-                <p className={`en text-[11px] font-bold ${activePkg.featured ? "text-sand" : "text-brown"}`}>{activePkg.en}</p>
-                <h3 className="mt-1 text-2xl font-extrabold">{activePkg.name}</h3>
-              </div>
-              <div className="text-left">
-                <span className="block text-[11px] opacity-60">تبدأ من</span>
-                <span className="en text-3xl font-extrabold tracking-normal">{activePkg.price}</span>
-                <span className="block text-[11px] opacity-60">{activePkg.unit}</span>
-              </div>
+            <div className="border-b border-current/10 pb-6">
+              <p className={`en text-[11px] font-bold ${activePlan.featured ? "text-sand" : "text-brown"}`}>{activePlan.en}</p>
+              <h3 className="mt-1 text-2xl font-extrabold">{activePlan.name}</h3>
+              <span
+                className={`mt-3 inline-block rounded-full px-4 py-1 text-xs font-bold ${
+                  activePlan.featured ? "bg-brown text-white" : "bg-cream text-brown"
+                }`}
+              >
+                {activePlan.badge}
+              </span>
+              <p className={`mt-2 text-xs ${activePlan.featured ? "text-white/70" : "text-muted"}`}>{activePlan.sub}</p>
             </div>
 
             <ul className="my-6 space-y-3">
-              {activePkg.features.map((f) => (
+              {activePlan.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm">
                   <span
                     className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] ${
-                      activePkg.featured ? "bg-brown text-white" : "bg-cream text-brown"
+                      activePlan.featured ? "bg-brown text-white" : "bg-cream text-brown"
                     }`}
                   >
                     ✓
                   </span>
-                  <span className={activePkg.featured ? "text-white/85" : "text-charcoal"}>{f}</span>
+                  <span className={activePlan.featured ? "text-white/85" : "text-charcoal"}>{f}</span>
                 </li>
               ))}
             </ul>
@@ -142,17 +159,17 @@ export default function Packages() {
             <Link
               href="/#contact"
               className={`block rounded-full py-4 text-center text-sm font-bold transition ${
-                activePkg.featured ? "bg-brown text-white hover:bg-wood" : "bg-ink text-white hover:bg-brown"
+                activePlan.featured ? "bg-brown text-white hover:bg-wood" : "bg-ink text-white hover:bg-brown"
               }`}
             >
-              اطلب عرض سعر للباقة
+              احجز معاينة واعرف نسبة الإشراف
             </Link>
           </div>
         </div>
 
         {/* Desktop: 3-Column Comparison Grid with 3D Tilt */}
         <div className="pk-grid hidden gap-6 [perspective:1400px] lg:grid lg:grid-cols-3">
-          {packages.map((p) => (
+          {supervisionPlans.map((p) => (
             <div
               key={p.en}
               className={`pk-card relative flex flex-col rounded-[2rem] p-9 [transform-style:preserve-3d] ${
@@ -164,10 +181,15 @@ export default function Packages() {
               )}
               <p className={`en text-xs ${p.featured ? "text-sand" : "text-brown"}`}>{p.en}</p>
               <h3 className="mt-2 text-2xl font-extrabold">{p.name}</h3>
-              <div className="my-8 flex items-baseline gap-2 [transform:translateZ(40px)]">
-                <span className="text-sm opacity-60">تبدأ من</span>
-                <span className="en text-5xl font-bold tracking-normal">{p.price}</span>
-                <span className="text-sm opacity-60">{p.unit}</span>
+              <div className="my-7 [transform:translateZ(40px)]">
+                <span
+                  className={`inline-block rounded-full px-4 py-1.5 text-sm font-extrabold ${
+                    p.featured ? "bg-brown text-white" : "bg-cream text-brown"
+                  }`}
+                >
+                  {p.badge}
+                </span>
+                <p className={`mt-2.5 text-sm ${p.featured ? "text-white/70" : "text-muted"}`}>{p.sub}</p>
               </div>
               <ul className="mb-10 space-y-3.5">
                 {p.features.map((f) => (
@@ -189,7 +211,7 @@ export default function Packages() {
                   p.featured ? "bg-brown text-white hover:bg-wood" : "border border-ink/15 hover:bg-ink hover:text-white"
                 }`}
               >
-                اطلب عرض سعر
+                احجز معاينة واعرف نسبة الإشراف
               </Link>
             </div>
           ))}

@@ -11,7 +11,7 @@ const NAV_META: Record<string, { en: string; desc: string }> = {
   "/#home": { en: "Home", desc: "البداية" },
   "/#about": { en: "About Us", desc: "قصتنا وخبرتنا" },
   "/#services": { en: "Services", desc: "9 خدمات متكاملة" },
-  "/#packages": { en: "Packages", desc: "اقتصادية · سوبر · ألترا" },
+  "/#supervision": { en: "Cost-Plus", desc: "نظام نسبة الإشراف" },
   "/#calculator": { en: "Calculator", desc: "احسب تكلفة شقتك" },
   "/projects": { en: "Portfolio", desc: "16 مشروع منفّذ" },
   "/#contact": { en: "Contact", desc: "احجز معاينتك" },

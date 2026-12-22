@@ -18,10 +18,10 @@ const UNIT_STATES = [
   { id: "renovate", label: "تجديد شقة قديمة", factor: 1.12 },
 ];
 
-const CALC_PACKAGES = [
-  { id: "essential", name: "الاقتصادية", price: 3500 },
-  { id: "super", name: "سوبر لوكس", price: 5500 },
-  { id: "ultra", name: "ألترا لوكس", price: 8000 },
+const FINISH_LEVELS = [
+  { id: "practical", name: "عملي اقتصادي", desc: "خامات فرز أول عملية", avg: 3500 },
+  { id: "super", name: "سوبر لوكس", desc: "بورسلين + جبس + ليد", avg: 5500 },
+  { id: "ultra", name: "ألترا لوكس", desc: "رخام + تجاليد + سمارت", avg: 8000 },
 ];
 
 const ADDONS = [
@@ -38,7 +38,7 @@ export default function CalculatorAndReel() {
   const [unitType, setUnitType] = useState(UNIT_TYPES[0].label);
   const [stateId, setStateId] = useState("brick");
   const [area, setArea] = useState(150);
-  const [pkgId, setPkgId] = useState("super");
+  const [levelId, setLevelId] = useState("super");
   const [addons, setAddons] = useState<string[]>([]);
   const [playing, setPlaying] = useState(false);
 
@@ -66,28 +66,28 @@ export default function CalculatorAndReel() {
 
   const calc = useMemo(() => {
     const st = UNIT_STATES.find((s) => s.id === stateId) ?? UNIT_STATES[0];
-    const pk = CALC_PACKAGES.find((p) => p.id === pkgId) ?? CALC_PACKAGES[1];
+    const lv = FINISH_LEVELS.find((p) => p.id === levelId) ?? FINISH_LEVELS[1];
     const extras = ADDONS.filter((a) => addons.includes(a.id)).reduce((sum, a) => sum + a.cost, 0);
-    const base = Math.round(area * pk.price * st.factor + extras);
+    const base = Math.round(area * lv.avg * st.factor + extras);
     const min = Math.round((base * 0.95) / 1000) * 1000;
     const max = Math.round((base * 1.08) / 1000) * 1000;
     const months = area <= 140 ? "2.5 – 3.5 شهور" : area <= 250 ? "3.5 – 4.5 شهور" : "5 – 7 شهور";
-    return { st, pk, base, min, max, months };
-  }, [area, pkgId, stateId, addons]);
+    return { st, lv, base, min, max, months };
+  }, [area, levelId, stateId, addons]);
 
   const fmt = (n: number) => n.toLocaleString("en-US");
 
   const sendWhatsApp = () => {
     const selectedAddons = ADDONS.filter((a) => addons.includes(a.id)).map((a) => a.label);
     const lines = [
-      "طلب مقايسة من حاسبة تكلفة EMS 🧮🏠",
+      "طلب معاينة بنظام نسبة الإشراف (Cost-Plus) من موقع EMS 🧮🏠",
       `نوع الوحدة: ${unitType}`,
       `الحالة الحالية: ${calc.st.label}`,
       `المساحة: ${area} م²`,
-      `الباقة المختارة: ${calc.pk.name} (${fmt(calc.pk.price)} ج.م/م²)`,
+      `مستوى التشطيب والخامات المستهدف: ${calc.lv.name}`,
       `الإضافات: ${selectedAddons.length ? selectedAddons.join("، ") : "بدون إضافات"}`,
-      `التكلفة التقريبية: ${fmt(calc.min)} – ${fmt(calc.max)} ج.م`,
-      "أريد حجز معاينة مجانية ومقايسة تفصيلية.",
+      `الميزانية التقديرية بالسوق: ${fmt(calc.min)} – ${fmt(calc.max)} ج.م`,
+      "أريد حجز معاينة مجانية ومعرفة تفاصيل نسبة الإشراف.",
     ];
     window.open(`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   };
@@ -109,9 +109,9 @@ export default function CalculatorAndReel() {
       <div className="mx-auto w-[min(1320px,92%)]">
         <SectionHeading
           center
-          eyebrow="حاسبة التكلفة وفيديو التنفيذ"
-          title={"احسب تكلفة تشطيبك\nفي 30 ثانية"}
-          desc="اختر مساحة وحدتك والباقة المناسبة لتعرف التكلفة التقديرية فوراً، وشاهد جودة تنفيذ EMS الحقيقية بالصوت والصورة."
+          eyebrow="حاسبة الميزانية وفيديو التنفيذ"
+          title={"احسب ميزانية تشطيبك\nفي 30 ثانية"}
+          desc="اعرف الميزانية التقديرية لخامات ومصنعيات وحدتك بأسعار السوق الحالية (التنفيذ بنظام نسبة الإشراف Cost-Plus بالفواتير الأصلية)."
         />
 
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -187,24 +187,24 @@ export default function CalculatorAndReel() {
               </div>
             </div>
 
-            {/* Package */}
+            {/* Target Finishing Level */}
             <div className="mb-6">
-              <label className="mb-2.5 block text-xs font-extrabold text-brown">4. مستوى الباقة</label>
+              <label className="mb-2.5 block text-xs font-extrabold text-brown">4. مستوى التشطيب والخامات المستهدف</label>
               <div className="grid grid-cols-3 gap-2">
-                {CALC_PACKAGES.map((p) => (
+                {FINISH_LEVELS.map((p) => (
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => setPkgId(p.id)}
+                    onClick={() => setLevelId(p.id)}
                     className={`rounded-xl border px-2 py-3 text-center transition-colors ${
-                      pkgId === p.id
+                      levelId === p.id
                         ? "border-brown bg-brown text-white shadow-md shadow-brown/25"
                         : "border-ink/10 bg-cream text-charcoal hover:border-brown/40"
                     }`}
                   >
                     <span className="block text-xs font-extrabold sm:text-sm">{p.name}</span>
-                    <span className={`en mt-0.5 block text-[11px] ${pkgId === p.id ? "text-sand" : "text-muted"}`}>
-                      {fmt(p.price)} / م²
+                    <span className={`mt-0.5 block text-[10px] ${levelId === p.id ? "text-sand" : "text-muted"}`}>
+                      {p.desc}
                     </span>
                   </button>
                 ))}
@@ -257,8 +257,8 @@ export default function CalculatorAndReel() {
               >
                 احصل على مقايسة تفصيلية عبر واتساب ←
               </button>
-              <p className="mt-2.5 text-center text-[11px] text-white/50">
-                * الأرقام تقديرية — السعر النهائي الدقيق يتحدد بعد المعاينة المجانية واختيار الخامات.
+              <p className="mt-2.5 text-center text-[11px] text-white/55">
+                * الميزانية تقديرية بمتوسط أسعار السوق — التنفيذ بنظام نسبة الإشراف (Cost-Plus) بفواتير أصلية 100%.
               </p>
             </div>
           </div>
